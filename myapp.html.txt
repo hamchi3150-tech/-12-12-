@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#e9edf2;
+  display:flex;
+  justify-content:center;
+}
+
+.app{
+  width:100%;
+  max-width:390px;
+}
+
+/* 상단 */
+.top{
+  position:relative;
+  padding:18px 20px 8px;
+}
+.icon{
+  position:absolute;
+  top:18px;
+  font-size:26px;
+  font-weight:600;
+}
+.left{left:20px;}
+.right{right:20px;}
+
+.title{
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+}
+
+/* 탭 */
+.tabs{
+  padding:10px 20px 0;
+}
+.tab{
+  font-size:17px;
+  font-weight:600;
+  display:inline-block;
+  position:relative;
+}
+.tab::after{
+  content:"";
+  position:absolute;
+  bottom:-7px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:#000;
+  transform:scaleX(1.05);
+}
+
+/* 카드 */
+.card{
+  background:#fff;
+  margin:16px;
+  padding:22px;
+  border-radius:26px;
+}
+
+/* 사진 + 이름 */
+.profile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.profile img{
+  width:140px;
+  height:180px;
+  border-radius:18px;
+  object-fit:cover;
+  background:#eee;
+}
+
+input{display:none;}
+
+.name{
+  margin-top:10px;
+  font-size:20px;
+  font-weight:700;
+  background:#eef0f4;
+  padding:8px 24px;
+  border-radius:12px;
+  text-align:center;
+}
+
+/* 구분선 */
+.line{
+  height:1px;
+  background:#e3e3e3;
+  margin:22px 0;
+}
+
+/* 정보 */
+.info{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:start;
+}
+
+.info div > div{
+  margin-bottom:18px;
+}
+
+/* 얇은 폰트 적용 */
+.id{
+  font-size:16px;
+  font-weight:600;
+}
+
+.addr{
+  font-size:16px;
+  color:#000;
+  font-weight:500;
+}
+
+.date{
+  font-size:15px;
+  font-weight:500;
+  margin-top:10px;
+}
+
+.org{
+  font-size:14px;
+  color:#888;
+  font-weight:400;
+  margin-top:8px;
+}
+
+/* QR */
+canvas{
+  width:80px;
+  height:80px;
+}
+
+/* 시간 */
+.timeWrap{
+  margin-top:18px;
+}
+
+.timeTop{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+}
+
+.progress{
+  margin-top:6px;
+  height:5px;
+  background:#ddd;
+  border-radius:10px;
+}
+
+.bar{
+  height:5px;
+  width:100%;
+  background:#5a5cff;
+  border-radius:10px;
+  transition:width 1s linear;
+}
+
+/* 버튼 (세로 길게) */
+.btn{
+  margin-top:18px;
+  width:100%;
+  padding:18px; /* 🔥 길게 */
+  border:none;
+  border-radius:16px;
+  background:#121826;
+  color:#fff;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="top">
+  <div class="icon left"><</div>
+  <div class="icon right">≡</div>
+  <div class="title">모바일 신분증</div>
+</div>
+
+<div class="tabs">
+  <div class="tab">주민등록증</div>
+</div>
+
+<div class="card">
+
+  <div class="profile">
+    <label for="file">
+      <img id="img">
+    </label>
+    <input id="file" type="file" accept="image/*" onchange="loadImg(event)">
+    <div class="name">손하온</div>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="info">
+    <div>
+      <div class="id">060315-4******</div>
+      <div class="addr">파주시 운정2동</div>
+      <div class="date">06.03.15</div>
+      <div class="org">파주시청</div>
+    </div>
+
+    <canvas id="qr"></canvas>
+  </div>
+
+  <div class="timeWrap">
+    <div class="timeTop">
+      <div>남은시간</div>
+      <div><span id="time">38</span>초</div>
+    </div>
+
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+  </div>
+
+  <button class="btn">상세정보 표시</button>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+<script>
+function loadImg(e){
+  const reader=new FileReader();
+  reader.onload=()=>document.getElementById("img").src=reader.result;
+  reader.readAsDataURL(e.target.files[0]);
+}
+
+QRCode.toCanvas(document.getElementById("qr"), "손하온", {
+  width:120,
+  margin:1
+});
+
+let t=38;
+let total=38;
+setInterval(()=>{
+  if(t>0){
+    t--;
+    document.getElementById("time").innerText=t;
+    document.getElementById("bar").style.width=(t/total)*100+"%";
+  }
+},1000);
+</script>
+
+</body>
+</html>
